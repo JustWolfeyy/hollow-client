@@ -15,12 +15,13 @@ function choose(id) {
   theme = id;
   root.setProperty("--accent", THEMES[id].accent);
   root.setProperty("--panel", THEMES[id].panel);
-  $("shot").src = `home-${id}.webp`;
+  if ($("shot")) $("shot").src = `home-${id}.webp`;
   document.querySelectorAll(".skies button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === id)));
   drawSky();
 }
 
-document.querySelector(".skies").append(...Object.entries(THEMES).map(([id, { name, accent }]) => {
+// The legal pages share this script but have no theme buttons.
+document.querySelector(".skies")?.append(...Object.entries(THEMES).map(([id, { name, accent }]) => {
   const button = document.createElement("button");
   button.textContent = name;
   button.dataset.theme = id;
