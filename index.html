@@ -7,22 +7,29 @@
   <meta name="description" content="Hollow Client is a launcher for Minecraft: Java Edition on Windows, with instances, Modrinth mods and your friends list in one place.">
   <meta name="theme-color" content="#10101c">
   <link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Hollow Client">
+  <meta property="og:description" content="A launcher for Minecraft: Java Edition on Windows, with your mods, skins and friends in one place.">
+  <meta property="og:image" content="https://justwolfeyy.github.io/hollow-client/home-moonveil.webp">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="site.js"></script>
 </head>
 <body>
   <div class="scene" aria-hidden="true"><canvas id="night"></canvas><canvas id="lit"></canvas><canvas id="snow"></canvas></div>
+  <nav class="top wrap" aria-label="Main">
+    <a class="brand" href="./"><img src="logo.png" width="40" height="40" alt="">Hollow Client</a>
+    <div><a href="#info">Info</a><a href="#download">Download</a><a class="button" href="https://discord.gg/XsTd2cvwCk">Discord</a></div>
+  </nav>
 
   <main>
     <header class="hero wrap">
       <img class="logo" src="logo.png" width="256" height="256" alt="">
       <h1>Hollow Client</h1>
       <p class="lead">A launcher for Minecraft: Java Edition on Windows. Pick a version, add the FPS mods, press Play.</p>
-      <p class="status">Still in development. There is no public download yet.</p>
+      <div class="actions"><a class="button main" href="https://discord.gg/XsTd2cvwCk">Join the Discord</a><a class="button" href="#info">See what it does</a></div>
     </header>
 
-    <section class="wrap" aria-label="Themes">
+    <section class="wrap" id="info" aria-label="Themes">
       <img id="shot" class="frame" src="home-moonveil.webp" width="1860" height="1170" alt="The Hollow home screen: a wheel with a large Play button in the middle and petals for Library, Mods, Friends and Theme.">
       <div class="skies" role="group" aria-label="Choose a theme"></div>
     </section>
@@ -69,9 +76,24 @@
       </div>
     </section>
 
+    <section class="wrap" id="download">
+      <div class="glass pack">
+        <div class="copy">
+          <h2>Download</h2>
+          <p><b>There is no public download yet.</b> Microsoft sign-in has to be approved by Mojang first, and nobody could play without it.</p>
+          <div class="actions"><a class="button main" href="https://discord.gg/XsTd2cvwCk">Hear about it on Discord</a></div>
+        </div>
+        <ul>
+          <li><b>System</b><span>Windows 10 or 11, 64-bit</span></li>
+          <li><b>Game</b><span>An account that owns Minecraft: Java Edition</span></li>
+          <li><b>Versions</b><span>Minecraft 1.20.1 and newer</span></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="wrap" id="privacy">
       <div class="glass pack">
-        <h2>Your account stays yours</h2>
+        <div class="copy"><h2>Your account stays yours</h2><p>This is the short version. The <a href="privacy.html">Privacy Policy</a> has all of it.</p></div>
         <dl>
           <div><dt>You sign in on Microsoft’s own page</dt><dd>Hollow never sees your password. You need an account that owns Minecraft: Java Edition.</dd></div>
           <div><dt>Sign-in tokens stay on your PC</dt><dd>They are kept in Windows Credential Manager and sent only to Microsoft, Xbox Live and Minecraft services. Signing out in Hollow deletes them.</dd></div>
@@ -82,8 +104,9 @@
     </section>
   </main>
   <footer class="wrap">
+    <nav aria-label="More"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="https://discord.gg/XsTd2cvwCk">Discord</a><a href="https://github.com/JustWolfeyy/hollow-client/issues">Report a website problem</a></nav>
     <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
-    <p>Hollow Client is not affiliated with Modrinth, Fabric or the authors of the mods shown here.</p>
+    <p>Hollow Client is not affiliated with Modrinth, Fabric, Discord or the authors of the mods shown here.</p>
   </footer>
 </body>
 </html>
