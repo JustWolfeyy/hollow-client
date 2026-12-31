@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hollow Client</title>
+  <meta name="description" content="Hollow Client is a launcher for Minecraft: Java Edition on Windows, with FPS mods and Modrinth built in.">
+  <meta name="theme-color" content="#07070b">
+  <style>
+    @font-face { font-family: Archivo; src: url(archivo-normal.woff2) format("woff2"); font-weight: 400 900; font-stretch: 100% 125%; font-display: swap; }
+    @font-face { font-family: Archivo; src: url(archivo-italic.woff2) format("woff2"); font-weight: 400 900; font-stretch: 100% 125%; font-style: italic; font-display: swap; }
+
+    :root {
+      color-scheme: dark;
+      --void: #07070b;
+      --panel: #0e0d14;
+      --line: #262433;
+      --text: #f5f5f7;
+      --muted: #aeacbd;
+      --accent: #a99bff;
+      --gutter: clamp(20px, 5vw, 72px);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--void); color: var(--text); font: 18px/1.6 Archivo, "Segoe UI", sans-serif; overflow-x: hidden; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; text-wrap: balance; }
+    p { max-width: 58ch; text-wrap: pretty; }
+    .wrap { max-width: 1240px; margin: auto; padding-inline: var(--gutter); }
+
+    /* The name is drawn hollow, and the app fills it. */
+    .hero { padding-top: clamp(28px, 5vw, 64px); }
+    h1 { line-height: .8; container-type: inline-size; }
+    .name {
+      display: block;
+      font-size: 19.2cqi;
+      font-style: italic;
+      font-weight: 900;
+      font-stretch: 112%;
+      letter-spacing: -0.035em;
+      margin-left: -0.03em;
+      white-space: nowrap;
+      color: var(--void);
+      -webkit-text-stroke: clamp(2px, .3vw, 4px) var(--accent);
+      paint-order: stroke fill;
+    }
+    .client { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; margin: clamp(28px, 4vw, 56px) 0 clamp(28px, 4vw, 48px); }
+    .intro p:first-child { font-size: clamp(21px, 2.3vw, 28px); line-height: 1.35; max-width: 30ch; font-weight: 500; }
+    .status { color: var(--muted); max-width: 34ch; }
+
+    .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(32px, 6vw, 88px); align-items: center; padding-block: clamp(72px, 10vw, 136px); }
+    .copy { display: grid; gap: 18px; }
+    .copy p { color: var(--muted); }
+    .mods { list-style: none; padding: 0; }
+    .mods li { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .mods b { font-size: 21px; font-weight: 700; }
+    .mods span { color: var(--muted); text-align: right; }
+
+    .account { background: var(--panel); }
+    .account .wrap { padding-block: clamp(64px, 8vw, 112px); display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(32px, 6vw, 88px); }
+    dl { display: grid; gap: 28px; }
+    dt { font-weight: 700; font-size: 20px; }
+    dd { margin: 4px 0 0; color: var(--muted); max-width: 58ch; }
+
+    footer { color: var(--muted); font-size: 15px; padding-block: 48px; display: grid; gap: 10px; }
+
+    @media (max-width: 800px) {
+      body { font-size: 17px; }
+      .feature, .account .wrap { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero wrap">
+      <h1><span class="name">HOLLOW</span> <span class="client">Client</span></h1>
+      <div class="intro">
+        <p>A Minecraft: Java Edition launcher for Windows. Pick a version, add the FPS mods, press Play.</p>
+        <p class="status">Hollow Client is still in development. There is no public download yet.</p>
+      </div>
+      <img src="mods.jpg" width="1920" height="1210" alt="Hollow Client showing an instance called PvP on Minecraft 1.21.5, with its list of installed mods and a Play button.">
+    </header>
+
+    <section class="feature wrap">
+      <div class="copy">
+        <h2>Five FPS mods, one click</h2>
+        <p>The FPS pack picks the right build of each mod for your Minecraft version. If a mod has no build for that version yet, Hollow skips it and tells you.</p>
+      </div>
+      <ul class="mods">
+        <li><b>Sodium</b><span>Faster rendering</span></li>
+        <li><b>Lithium</b><span>Faster game logic</span></li>
+        <li><b>FerriteCore</b><span>Less memory use</span></li>
+        <li><b>Entity Culling</b><span>Skips what you can’t see</span></li>
+        <li><b>ImmediatelyFast</b><span>Faster HUD and text</span></li>
+      </ul>
+    </section>
+
+    <section class="wrap">
+      <img src="modrinth.jpg" loading="lazy" width="1920" height="1210" alt="The Get mods tab, listing Fabric mods from Modrinth with Install buttons.">
+      <div class="feature" style="padding-top: clamp(32px, 4vw, 56px); align-items: start">
+        <h2>Modrinth, inside the launcher</h2>
+        <div class="copy">
+          <p>Search Fabric mods that work with your version and install them without opening a browser. Mods they depend on come along automatically.</p>
+          <p>Before anything changes, Hollow checks that your mods still work together, and stops if something would break.</p>
+          <p>Every instance keeps its own mods, worlds and settings, so a new setup never touches an old one. Minecraft 1.20.1 and newer are supported.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="account" id="privacy">
+      <div class="wrap">
+        <h2>Your account stays yours</h2>
+        <dl>
+          <div><dt>You sign in on Microsoft’s own page</dt><dd>Hollow never sees your password. You need an account that owns Minecraft: Java Edition.</dd></div>
+          <div><dt>Sign-in tokens stay on your PC</dt><dd>They are kept in Windows Credential Manager and sent only to Microsoft, Xbox Live and Minecraft services, to sign you in. Signing out in Hollow deletes them.</dd></div>
+          <div><dt>No tracking</dt><dd>Hollow has no analytics, ads or servers of its own. It connects to Microsoft, Mojang, Fabric and Modrinth to sign you in and download files. Mods you install may connect to other services.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+    <p>Hollow Client is not affiliated with Modrinth, Fabric or the authors of the mods shown here.</p>
+  </footer>
+</body>
+</html>
