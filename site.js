@@ -1,11 +1,15 @@
 import { THEMES, Snow, drawScene } from "./scene.js";
+import { Live } from "./live.js";
 import { Tour } from "./tour.js";
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement.style;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let theme = "moonveil";
-const tours = [...document.querySelectorAll(".app")].map((node) => new Tour(node, choose));
+const tours = [
+  ...[...document.querySelectorAll(".live")].map((node) => new Live(node, choose)),
+  ...[...document.querySelectorAll(".app")].map((node) => new Tour(node, choose)),
+];
 
 /* Themes: the same six skies as the launcher */
 
@@ -30,7 +34,7 @@ document.querySelector(".skies")?.append(...Object.entries(THEMES).map(([id, { n
   button.style.setProperty("--swatch", accent);
   button.addEventListener("click", () => choose(id));
   // Fetch the picture early, so the switch is instant.
-  button.addEventListener("pointerenter", () => tours[0]?.fetch(id), { once: true });
+  button.addEventListener("pointerenter", () => { new Image().src = `shots/home-${id}.webp`; }, { once: true });
   return button;
 }));
 choose(theme);

@@ -44,6 +44,11 @@ h1 { font-size: clamp(50px, 11.4vw, 156px); line-height: .95; font-weight: 800; 
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
+/* The launcher itself, over a picture of it. See live.js. */
+.live { position: relative; overflow: hidden; }
+.live iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity .35s; }
+.live.on iframe { opacity: 1; }
+
 /* Pictures of the launcher whose buttons work. See tour.js. */
 .app { position: relative; overflow: hidden; container-type: inline-size; }
 .app img + img { position: absolute; inset: 0; animation: show .22s ease-out; }
