@@ -9,7 +9,7 @@
   <link rel="preload" href="jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:title" content="Hollow Client">
   <meta property="og:description" content="A launcher for Minecraft: Java Edition on Windows, with your mods, skins and friends in one place.">
-  <meta property="og:image" content="https://justwolfeyy.github.io/hollow-client/home-moonveil.webp">
+  <meta property="og:image" content="https://justwolfeyy.github.io/hollow-client/shots/home-moonveil.webp">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="site.js"></script>
@@ -30,7 +30,8 @@
     </header>
 
     <section class="wrap" id="info" aria-label="Themes">
-      <img id="shot" class="frame" src="home-moonveil.webp" width="1860" height="1170" alt="The Hollow home screen: a wheel with a large Play button in the middle and petals for Library, Mods, Friends and Theme.">
+      <div class="app frame" data-page="home"><img src="shots/home-moonveil.webp" width="1860" height="1170" alt="The Hollow home screen: a wheel with a large Play button in the middle and petals for Library, Friends, Skins and Mods."></div>
+      <p class="hint">Try it: click Library, Mods, Friends or Theme in the picture. Names and playtime are samples.</p>
       <div class="skies" role="group" aria-label="Choose a theme"></div>
     </section>
 
@@ -40,7 +41,7 @@
         <p>PvP on one version, survival on another. Give each its own name and picture, or upload your own. They keep separate mods, worlds and settings, so nothing you try in one can break the rest.</p>
         <p>Works with Minecraft 1.20.1 and newer.</p>
       </div>
-      <img class="frame" loading="lazy" src="create.webp" width="1860" height="1170" alt="Making an instance: name, picture, colour and Minecraft version, with a live preview.">
+      <div class="app frame" data-page="create"><img loading="lazy" src="shots/create-moonveil.webp" width="1860" height="1170" alt="Making an instance: name, picture, colour and Minecraft version, with a live preview."></div>
     </section>
 
     <section class="feature flip wrap">
@@ -49,7 +50,7 @@
         <p>Search Fabric mods that fit your version and install them without opening a browser. Anything they depend on comes along.</p>
         <p>Hollow checks that your mods still work together before it changes a file, and stops if something would break.</p>
       </div>
-      <img class="frame" loading="lazy" src="mods.webp" width="1860" height="1170" alt="Browsing Fabric mods from Modrinth, with Install buttons.">
+      <div class="app frame" data-page="mods"><img loading="lazy" src="shots/mods-moonveil.webp" width="1860" height="1170" alt="Browsing Fabric mods from Modrinth, with Install buttons."></div>
     </section>
 
     <section class="feature wrap">
@@ -57,7 +58,7 @@
         <h2>See who’s on before you press Play</h2>
         <p>Hollow uses Minecraft’s own friends list. Add someone by name here and they show up in the game too, and the other way round.</p>
       </div>
-      <figure><img class="frame" loading="lazy" src="friends.webp" width="1860" height="1170" alt="The friends page, with one request to answer and two friends online."><figcaption>Shown with sample names.</figcaption></figure>
+      <figure><div class="app frame" data-page="friends"><img loading="lazy" src="shots/friends-moonveil.webp" width="1860" height="1170" alt="The friends page, with one request to answer and two friends online."></div><figcaption>Shown with sample names.</figcaption></figure>
     </section>
 
     <section class="wrap">

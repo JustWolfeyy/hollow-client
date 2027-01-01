@@ -1,9 +1,11 @@
 import { THEMES, Snow, drawScene } from "./scene.js";
+import { Tour } from "./tour.js";
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement.style;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let theme = "moonveil";
+const tours = [...document.querySelectorAll(".app")].map((node) => new Tour(node, choose));
 
 /* Themes: the same six skies as the launcher */
 
@@ -15,7 +17,7 @@ function choose(id) {
   theme = id;
   root.setProperty("--accent", THEMES[id].accent);
   root.setProperty("--panel", THEMES[id].panel);
-  if ($("shot")) $("shot").src = `home-${id}.webp`;
+  tours.forEach((tour) => tour.dress(id));
   document.querySelectorAll(".skies button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === id)));
   drawSky();
 }
@@ -28,7 +30,7 @@ document.querySelector(".skies")?.append(...Object.entries(THEMES).map(([id, { n
   button.style.setProperty("--swatch", accent);
   button.addEventListener("click", () => choose(id));
   // Fetch the picture early, so the switch is instant.
-  button.addEventListener("pointerenter", () => { new Image().src = `home-${id}.webp`; }, { once: true });
+  button.addEventListener("pointerenter", () => tours[0]?.fetch(id), { once: true });
   return button;
 }));
 choose(theme);
